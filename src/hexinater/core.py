@@ -26,24 +26,25 @@ def parse_line_color(color: str) -> tuple[int, int, int]:
 
 
 def hex_vertices(cx: float, cy: float, size: int, orientation: Orientation) -> list[tuple[float, float]]:
+    radius = size / math.sqrt(3)
     offset = -30 if orientation == "pointy" else 0
     points: list[tuple[float, float]] = []
     for i in range(6):
         angle = math.radians((60 * i) + offset)
-        points.append((cx + (size * math.cos(angle)), cy + (size * math.sin(angle))))
+        points.append((cx + (radius * math.cos(angle)), cy + (radius * math.sin(angle))))
     return points
 
 
 def grid_centers(width: int, height: int, size: int, orientation: Orientation) -> Iterable[tuple[float, float]]:
+    radius = size / math.sqrt(3)
     if orientation == "pointy":
-        hex_width = math.sqrt(3) * size
-        horizontal_step = hex_width
-        vertical_step = 1.5 * size
+        horizontal_step = size
+        vertical_step = (math.sqrt(3) / 2) * size
 
         row = -2
         while True:
             cy = row * vertical_step
-            if cy > height + (2 * size):
+            if cy > height + (2 * radius):
                 break
 
             x_offset = (row & 1) * (horizontal_step / 2)
@@ -53,14 +54,13 @@ def grid_centers(width: int, height: int, size: int, orientation: Orientation) -
                 cx += horizontal_step
             row += 1
     else:
-        hex_height = math.sqrt(3) * size
-        horizontal_step = 1.5 * size
-        vertical_step = hex_height
+        horizontal_step = (math.sqrt(3) / 2) * size
+        vertical_step = size
 
         col = -2
         while True:
             cx = col * horizontal_step
-            if cx > width + (2 * size):
+            if cx > width + (2 * radius):
                 break
 
             y_offset = (col & 1) * (vertical_step / 2)
@@ -73,8 +73,8 @@ def grid_centers(width: int, height: int, size: int, orientation: Orientation) -
 
 def grid_steps(size: int, orientation: Orientation) -> tuple[float, float]:
     if orientation == "pointy":
-        return (math.sqrt(3) * size, 1.5 * size)
-    return (1.5 * size, math.sqrt(3) * size)
+        return (size, (math.sqrt(3) / 2) * size)
+    return ((math.sqrt(3) / 2) * size, size)
 
 
 def overlay_hex_grid(

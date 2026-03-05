@@ -52,7 +52,7 @@ def test_cli_png_to_png_preserves_size_and_most_pixels(tmp_path: Path) -> None:
 
     ratio = _diff_ratio(src, out)
     assert ratio > 0.01
-    assert ratio < 0.20
+    assert ratio < 0.35
 
 
 def test_cli_jpg_to_default_output(tmp_path: Path) -> None:

@@ -68,7 +68,7 @@ hexinater INPUT [OUTPUT] --hex-size N [OPTIONS]
 
 | Flag | Description | Default |
 |---|---|---|
-| `--hex-size N` | Hex size in pixels **(required)** | — |
+| `--hex-size N` | Hex center-to-center size in pixels **(required)** | — |
 | `--line-width N` | Grid line width in pixels | `2` |
 | `--line-color HEX` | Grid line color | `#333333` |
 | `--orientation` | `pointy` or `flat` top hexes | `flat` |
@@ -96,6 +96,8 @@ hexinater dungeon.jpg --hex-size 48 --orientation pointy --offset-x 4 --offset-y
 
 - If `OUTPUT` is omitted, output is written to the current working
   directory as `<input_stem>-hex.<format>`
+- `--hex-size` uses TTRPG-style spacing: center of one hex to center
+  of adjacent hexes
 - Input must be `.jpg`, `.jpeg`, or `.png`
 - Each successful run prints a short report: image dimensions, hex
   size, estimated hexes across/down, line color, and offsets

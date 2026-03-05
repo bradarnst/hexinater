@@ -50,7 +50,12 @@ def parser() -> argparse.ArgumentParser:
     cli = argparse.ArgumentParser(description="Overlay a hex grid on an image")
     cli.add_argument("input", help="Input image path (.jpg/.jpeg/.png)")
     cli.add_argument("output", nargs="?", help="Output image path")
-    cli.add_argument("--hex-size", type=int, required=True, help="Hex size in pixels")
+    cli.add_argument(
+        "--hex-size",
+        type=int,
+        required=True,
+        help="Hex center-to-center size in pixels",
+    )
     cli.add_argument("--line-width", type=int, default=2, help="Grid line width in pixels")
     cli.add_argument("--line-color", default="#333333", help="Grid line color (name or #RRGGBB)")
     cli.add_argument(

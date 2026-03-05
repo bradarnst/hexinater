@@ -1,8 +1,16 @@
 from __future__ import annotations
 
+import math
+
 from PIL import Image
 
-from hexinater.core import hex_vertices, overlay_hex_grid, parse_line_color, validate_positive_int
+from hexinater.core import (
+    grid_centers,
+    hex_vertices,
+    overlay_hex_grid,
+    parse_line_color,
+    validate_positive_int,
+)
 
 
 def test_hex_vertices_returns_six_points() -> None:
@@ -43,3 +51,17 @@ def test_overlay_changes_some_pixels_and_preserves_size() -> None:
             diff_count += 1
 
     assert diff_count > 0
+
+
+def test_hex_size_represents_center_to_center_distance() -> None:
+    hex_size = 70
+    centers = list(grid_centers(200, 200, hex_size, "pointy"))
+
+    origin = centers[0]
+    nearest = min(
+        math.dist(origin, other)
+        for other in centers[1:]
+        if math.dist(origin, other) > 0.0
+    )
+
+    assert abs(nearest - hex_size) < 1e-9
